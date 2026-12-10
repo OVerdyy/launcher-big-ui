@@ -30,7 +30,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LauncherBigUI-unsigned
-          path: dist/LauncherBigUI.exe
+          path: |
+            dist/LauncherBigUI-Setup.exe
+            dist/LauncherBigUI-Portable.exe
           if-no-files-found: error
 
       # Assinatura gratis via SignPath Foundation. So roda quando os secrets/variaveis existirem.
@@ -52,11 +54,14 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force release | Out-Null
-          if (Test-Path signed/LauncherBigUI.exe) { Copy-Item signed/LauncherBigUI.exe release/ } else { Copy-Item dist/LauncherBigUI.exe release/ }
+          $src = if (Test-Path signed/LauncherBigUI-Setup.exe) { 'signed' } else { 'dist' }
+          Copy-Item "$src/LauncherBigUI-Setup.exe", "$src/LauncherBigUI-Portable.exe" release/
 
       - name: Publicar release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: release/LauncherBigUI.exe
+          files: |
+            release/LauncherBigUI-Setup.exe
+            release/LauncherBigUI-Portable.exe
           generate_release_notes: true
