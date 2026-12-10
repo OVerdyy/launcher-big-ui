@@ -8,16 +8,32 @@
 </head><body>
 <div id="bg"><div class="layer" id="l0"></div><div class="layer" id="l1"></div><div id="glow"></div><div id="shade"></div></div>
 <header id="top">
+  <div id="search" hidden><span class="sl">Buscar</span><span id="searchQ"></span><span class="sh">Backspace apaga · Esc limpa</span></div>
   <nav id="tabs"></nav>
   <div id="status"><button id="optBtn" class="tab" aria-label="Opções">&#9881; Opções</button><span id="count"></span><span id="date"></span><span id="clock"></span></div>
 </header>
 <main id="info">
   <div id="logoBox"><img id="logo" alt=""><h1 id="title"></h1></div>
   <div id="meta"></div>
-  <div id="actions"><button id="play" class="btn primary">&#9654; Jogar</button><button id="det" class="btn">Detalhes</button></div>
+  <div id="actions"><button id="play" class="btn primary">&#9654; Jogar</button><button id="det-btn" class="btn">Detalhes</button></div>
 </main>
+<div id="empty" hidden></div>
 <section id="shelf"><div id="row"></div></section>
-<footer id="hints"><span><b>&#8592; &#8594;</b> navegar</span><span><b>Enter / A</b> jogar</span><span><b>Q / E · LB / RB</b> filtro</span><span><b>M / Start</b> opções</span></footer>
+<div id="det" hidden>
+  <div id="dpanel">
+    <div id="dShot"><button id="dPrev" aria-label="Foto anterior">&#8249;</button><button id="dNext" aria-label="Próxima foto">&#8250;</button><div id="dDots"></div></div>
+    <div id="dInfo">
+      <button id="dClose" aria-label="Fechar">&#10005;</button>
+      <h2 id="dTitle"></h2>
+      <div id="dMeta"></div>
+      <p id="dDesc"></p>
+      <div id="dDir"></div>
+      <div id="dBtns"></div>
+      <div id="dHint"><b>&#8592; &#8594;</b> botões · <b>LB / RB</b> fotos · <b>B / Esc / &#8595;</b> voltar</div>
+    </div>
+  </div>
+</div>
+<footer id="hints"><span><b>&#8592; &#8594;</b> navegar</span><span><b>Enter / A</b> jogar</span><span><b>&#8593; / Y</b> detalhes</span><span><b>Tab · LB / RB</b> filtro</span><span><b>digite</b> buscar</span><span><b>F1 / Start</b> opções</span></footer>
 <div id="menu" hidden>
   <div id="mpanel">
     <nav id="mnav">

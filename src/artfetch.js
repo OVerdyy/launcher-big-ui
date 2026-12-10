@@ -91,4 +91,4 @@ async function fillMissing(games, outDir, keyFile) {
   return changed;
 }
 
-module.exports = { fillMissing, pick, norm };
+module.exports = { fillMissing, pick, norm, steamId };

@@ -6,6 +6,11 @@ Launcher de jogos estilo console (inspirado no Big Picture da Steam) que junta *
 - Acha sozinho os jogos da **Steam** (todas as bibliotecas), **Epic**, **Battle.net** e **Riot**
 - Usa a arte que a Steam já tem no PC e busca na internet o que faltar
 - Navega por teclado ou controle (Xbox/PlayStation)
+- **Detalhes** de cada jogo: descrição, gênero, fotos e tempo jogado, mais favoritar, abrir pasta, trocar arte, verificar e desinstalar (Steam)
+- **Busca** digitando, **Favoritos** e **Continuar jogando**
+- **Menu de opções**: pastas de jogos, adicionar .exe, esconder jogos, iniciar com o Windows, sons, modo leve
+- **Modo console**: some enquanto tu joga e volta quando o jogo fecha
+- Avisa quando tem **jogo novo** no PC e quando sai **versão nova** do launcher
 - Um `.exe` portátil: não precisa instalar
 
 ## Usar
@@ -16,9 +21,12 @@ Baixe o `LauncherBigUI.exe` em **[Releases](../../releases)** e abra.
 |---|---|---|
 | Direcional / analógico | ← → | navegar |
 | A | Enter | jogar |
-| LB / RB | Q / E | trocar filtro |
+| Y / ↑ | ↑ | detalhes |
+| LB / RB | Tab | trocar filtro |
+| Start | F1 | menu de opções |
+| B | Esc | voltar / limpar busca |
+| | digitar | buscar |
 | | F11 | tela cheia |
-| | Esc | sair |
 
 Configurações ficam em `Documentos\Launcher Big UI`:
 
