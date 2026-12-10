@@ -11,11 +11,14 @@ Launcher de jogos estilo console (inspirado no Big Picture da Steam) que junta *
 - **Menu de opções**: pastas de jogos, adicionar .exe, esconder jogos, iniciar com o Windows, sons, modo leve
 - **Modo console**: some enquanto tu joga e volta quando o jogo fecha
 - Avisa quando tem **jogo novo** no PC e quando sai **versão nova** do launcher
-- Um `.exe` portátil: não precisa instalar
+- Instalador ou `.exe` portátil, tu escolhe
 
 ## Usar
 
-Baixe o `LauncherBigUI.exe` em **[Releases](../../releases)** e abra.
+Em **[Releases](../../releases)** tem duas opções:
+
+- **`LauncherBigUI-Setup.exe`**: instalador. Cria atalho no Menu Iniciar e na área de trabalho e aparece em "Adicionar ou remover programas".
+- **`LauncherBigUI-Portable.exe`**: não instala nada, é só abrir (bom pra pendrive).
 
 | Controle | Teclado | Ação |
 |---|---|---|
@@ -42,7 +45,7 @@ Requer Node.js 20+ no Windows.
 ```
 npm install
 npm start          # abre o launcher
-npm run build      # gera dist/LauncherBigUI.exe
+npm run build      # gera dist/LauncherBigUI-Setup.exe e dist/LauncherBigUI-Portable.exe
 ```
 
 Estrutura: `main.js` (Electron) · `src/scanner.js` (Steam/Epic) · `src/others.js` (Battle.net/Riot/manual) · `src/artfetch.js` (arte da internet) · `src/manual.js` (arte manual) · `ui/` (interface).

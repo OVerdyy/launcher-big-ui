@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Cole isto na "Artifact configuration" do projeto na SignPath.
-     O workflow envia um .zip (upload-artifact) com o LauncherBigUI.exe dentro. -->
+     O workflow envia um .zip (upload-artifact) com o LauncherBigUI-Setup.exe e o LauncherBigUI-Portable.exe dentro. -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
-    <pe-file path="LauncherBigUI.exe">
+    <pe-file path="LauncherBigUI-Setup.exe">
+      <authenticode-sign />
+    </pe-file>
+    <pe-file path="LauncherBigUI-Portable.exe">
       <authenticode-sign />
     </pe-file>
   </zip-file>
