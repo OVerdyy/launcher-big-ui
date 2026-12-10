@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="utf-8"><title>Launcher C2 - mockup</title>
+<style>
+*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:Segoe UI,sans-serif;color:#eee;background:#000}
+#bg{position:fixed;inset:-10%;transition:background 0.8s;animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-3%,-2%)}}
+#shade{position:fixed;inset:0;background:linear-gradient(90deg,#000c 0%,#0006 50%,#0000 100%),linear-gradient(0deg,#000e 0%,#0000 45%)}
+.top{position:relative;display:flex;justify-content:space-between;padding:24px 48px;font-size:15px;opacity:.85}
+.info{position:absolute;left:48px;bottom:250px;max-width:45%}
+h1{font-size:56px;font-weight:600}.meta{opacity:.75;margin:6px 0 18px}
+.btn{display:inline-block;padding:10px 26px;border-radius:8px;background:#fff;color:#111;font-weight:600;margin-right:8px}
+.btn2{background:#ffffff26;color:#fff}
+#row{position:absolute;bottom:40px;left:48px;display:flex;gap:16px;align-items:flex-end;transition:transform .35s}
+.c{width:130px;height:180px;border-radius:10px;display:flex;align-items:flex-end;padding:10px;font-size:13px;transition:all .3s;flex-shrink:0;opacity:.7}
+.c.on{width:165px;height:230px;opacity:1;outline:3px solid #fff}
+.hint{position:absolute;right:48px;bottom:16px;opacity:.5;font-size:13px}
+</style></head><body>
+<div id="bg"></div><div id="shade"></div>
+<div class="top"><span>Todos · Steam · Epic · Xbox · Favoritos</span><span id="clock"></span></div>
+<div class="info"><h1 id="t"></h1><div class="meta" id="m"></div><span class="btn">&#9654; Jogar</span><span class="btn btn2">Detalhes</span></div>
+<div id="row"></div><div class="hint">← → navegar · Enter jogar</div>
+<script>
+const G=[["Elden Ring","Steam · 84h","#534ab7","#1a1440"],["Cyberpunk 2077","Steam · 120h","#c0392b","#2a0a05"],["Baldur's Gate 3","Steam · 210h","#b8860b","#2a1a02"],["Diablo IV","Battle.net · 45h","#8b1a1a","#1a0505"],["The Last of Us II","Steam · 30h","#2e7d5b","#05200f"],["Mortal Kombat 1","Steam · 12h","#d35400","#2a1000"],["No Man's Sky","Steam · 60h","#1f6fb5","#02142a"]];
+let i=0;const row=document.getElementById('row');
+G.forEach(g=>{const d=document.createElement('div');d.className='c';d.style.background=g[2];d.textContent=g[0];row.appendChild(d)});
+function upd(){[...row.children].forEach((c,k)=>c.classList.toggle('on',k===i));
+row.style.transform=`translateX(${-Math.max(0,i-2)*146}px)`;
+document.getElementById('t').textContent=G[i][0];document.getElementById('m').textContent=G[i][1];
+document.getElementById('bg').style.background=`radial-gradient(circle at 70% 40%,${G[i][2]},${G[i][3]} 70%)`}
+onkeydown=e=>{if(e.key=='ArrowRight')i=Math.min(G.length-1,i+1);if(e.key=='ArrowLeft')i=Math.max(0,i-1);upd()};
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),1000);upd();
+</script></body></html>

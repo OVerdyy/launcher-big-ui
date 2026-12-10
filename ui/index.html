@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<title>Launcher Big UI</title>
+<meta name="claude:search" content="Launcher de jogos estilo console em tela cheia, parecido com o Steam Big Picture. A arte do jogo selecionado ocupa o fundo com zoom lento e troca com fade, o logo e o botao Jogar ficam a esquerda e um carrossel de capas fica embaixo. Navega com setas, Enter ou controle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="bg"><div class="layer" id="l0"></div><div class="layer" id="l1"></div><div id="glow"></div><div id="shade"></div></div>
+<header id="top">
+  <nav id="tabs"></nav>
+  <div id="status"><button id="optBtn" class="tab" aria-label="Opções">&#9881; Opções</button><span id="count"></span><span id="date"></span><span id="clock"></span></div>
+</header>
+<main id="info">
+  <div id="logoBox"><img id="logo" alt=""><h1 id="title"></h1></div>
+  <div id="meta"></div>
+  <div id="actions"><button id="play" class="btn primary">&#9654; Jogar</button><button id="det" class="btn">Detalhes</button></div>
+</main>
+<section id="shelf"><div id="row"></div></section>
+<footer id="hints"><span><b>&#8592; &#8594;</b> navegar</span><span><b>Enter / A</b> jogar</span><span><b>Q / E · LB / RB</b> filtro</span><span><b>M / Start</b> opções</span></footer>
+<div id="menu" hidden>
+  <div id="mpanel">
+    <nav id="mnav">
+      <button class="mi" data-sec="pastas">Pastas de jogos</button>
+      <button class="mi" data-sec="escondidos">Jogos escondidos</button>
+      <button class="mi" data-sec="sistema">Sistema</button>
+      <button class="mi" data-sec="sair">Sair do launcher</button>
+    </nav>
+    <section id="mbody"></section>
+  </div>
+  <div id="mhint"><b>&#8593; &#8595; &#8592; &#8594;</b> navegar · <b>Enter / A</b> escolher · <b>Esc / B</b> voltar</div>
+</div>
+<div id="news" hidden><div id="newsCover"></div><div><div id="newsT"></div><div id="newsS"></div></div></div>
+<div id="toast"></div>
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body></html>

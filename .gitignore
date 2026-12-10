@@ -1,0 +1,11 @@
+node_modules/
+dist/
+cache/
+ui/art/
+ui/games.js
+*.log
+steamgriddb.key
+build/codigo-fonte.zip
+build/LEIA-ME.txt
+arte-manual/
+config.json

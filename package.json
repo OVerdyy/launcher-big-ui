@@ -1,0 +1,45 @@
+{
+  "name": "launcher-big-ui",
+  "version": "0.2.0",
+  "description": "Launcher estilo console com todos os jogos do PC (layout C2 imersivo)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "export": "node tools/export.js",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "productName": "Launcher Big UI",
+  "author": "Will (OVerdyy)",
+  "build": {
+    "appId": "com.overdy.launcherbigui",
+    "productName": "Launcher Big UI",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "ui/index.html",
+      "ui/app.js",
+      "ui/style.css",
+      "games.custom.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "LauncherBigUI.exe"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OVerdyy/launcher-big-ui.git"
+  }
+}

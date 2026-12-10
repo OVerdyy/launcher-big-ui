@@ -1,0 +1,70 @@
+/* C2 imersivo: arte do jogo em tela cheia, zoom lento (Ken Burns), fade entre jogos, carrossel embaixo */
+*{box-sizing:border-box;margin:0;min-width:0}
+:root{--sb:clamp(24px,5vh,64px);--ch:clamp(150px,24vh,260px)}
+html,body{height:100%;background:#05060a;color:#f2f3f7;font:16px/1.5 Rubik,Segoe UI,sans-serif;overflow:hidden;user-select:none}
+#bg{position:fixed;inset:0;overflow:hidden}
+.layer{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s ease;will-change:transform,opacity}
+.layer.on{opacity:1}
+.layer.kb0{animation:kb0 26s ease-in-out infinite alternate}
+.layer.kb1{animation:kb1 26s ease-in-out infinite alternate}
+.layer.kb2{animation:kb2 26s ease-in-out infinite alternate}
+@keyframes kb0{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-3%,-2%)}}
+@keyframes kb1{from{transform:scale(1.14) translate(2%,1%)}to{transform:scale(1.03) translate(-1%,0)}}
+@keyframes kb2{from{transform:scale(1.05) translate(-2%,1%)}to{transform:scale(1.17) translate(2%,-2%)}}
+#glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 30%,#ffffff14,transparent 70%);animation:drift 18s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes drift{from{transform:translate(-6%,-4%)}to{transform:translate(10%,8%)}}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,#05060ae6 0%,#05060a99 38%,#05060a00 70%),linear-gradient(0deg,#05060af2 0%,#05060ab3 26%,#05060a00 55%),linear-gradient(180deg,#05060a99 0%,#05060a00 16%)}
+#top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2.4vh,28px) clamp(20px,4vw,64px);z-index:2}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:none;border:0;color:#f2f3f7b3;font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:#ffffffe6;color:#0b0c10;font-weight:500}
+#status{display:flex;gap:18px;font-size:15px;color:#f2f3f7cc}
+#clock{font-weight:500;color:#fff}
+#info{position:fixed;left:clamp(20px,4vw,64px);bottom:calc(var(--sb) + var(--ch) + 28px + clamp(16px,4vh,48px));width:min(46vw,640px);z-index:2}
+#logoBox{height:clamp(70px,15vh,190px);display:flex;align-items:flex-end}
+#logo{max-height:100%;max-width:100%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 4px 18px #000a);transition:opacity .4s}
+#title{font-size:clamp(34px,5vw,64px);line-height:1.05;font-weight:700;display:none}
+#meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px;font-size:15px;color:#f2f3f7d9}
+.chip{background:#ffffff1f;border-radius:6px;padding:3px 10px;white-space:nowrap}
+#actions{display:flex;gap:10px}
+.btn{font:inherit;font-weight:500;font-size:17px;border:0;border-radius:10px;padding:12px 26px;cursor:pointer;background:#ffffff26;color:#fff;transition:transform .15s,background .15s}
+.btn.primary{background:#fff;color:#0b0c10}
+.btn:hover,.btn:focus-visible{transform:scale(1.04);outline:none}
+#shelf{position:fixed;left:0;right:0;bottom:var(--sb);z-index:2;overflow:hidden;padding:14px 0}
+#row{display:flex;gap:clamp(10px,1.2vw,18px);align-items:flex-end;padding-left:clamp(20px,4vw,64px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card{flex:none;height:calc(var(--ch) * .8);aspect-ratio:2/3;border-radius:10px;background:#1b1e27 center/cover;opacity:.55;transition:all .35s cubic-bezier(.2,.8,.2,1);cursor:pointer;position:relative;display:flex;align-items:flex-end;padding:8px;font-size:12px;overflow:hidden}
+.card span{font-size:13px;font-weight:500;line-height:1.25;text-shadow:0 1px 4px #000}
+.card.has span{display:none}
+.card.on{height:var(--ch);opacity:1;outline:3px solid #fff;outline-offset:3px;box-shadow:0 10px 40px #000c}
+#hints{position:fixed;right:clamp(20px,4vw,64px);bottom:12px;display:flex;gap:20px;font-size:13px;color:#f2f3f799;z-index:2}
+#hints b{color:#fff;font-weight:500}
+#news{position:fixed;top:clamp(60px,9vh,90px);right:clamp(20px,4vw,64px);z-index:3;display:flex;gap:14px;align-items:center;background:#fff;color:#0b0c10;border-radius:14px;padding:12px 18px 12px 12px;max-width:min(520px,80vw);box-shadow:0 12px 40px #000a;animation:newsIn .45s cubic-bezier(.2,.8,.2,1)}
+#news[hidden]{display:none}
+@keyframes newsIn{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+#newsCover{width:46px;height:64px;border-radius:7px;background:#6b4fd8 center/cover;flex:none}
+#newsT{font-weight:500;font-size:16px}
+#newsS{font-size:13px;color:#555;margin-top:2px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:#fff;color:#0b0c10;padding:10px 18px;border-radius:10px;font-weight:500;transition:transform .35s;z-index:5}
+#toast.on{transform:translate(-50%,0)}
+#status{align-items:center}
+#optBtn{font-size:14px}
+#menu{position:fixed;inset:0;z-index:4;background:#05060ad9;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#menu[hidden]{display:none}
+#mpanel{display:flex;gap:28px;width:min(1000px,92vw);height:min(560px,76vh);background:#11141bf2;border-radius:18px;padding:28px}
+#mnav{display:flex;flex-direction:column;gap:6px;width:230px;flex:none}
+#mbody{flex:1;border-left:1px solid #ffffff1a;padding-left:28px;overflow:auto}
+#mbody h2{font-size:24px;font-weight:500;margin-bottom:6px}
+#mbody p.d{color:#f2f3f799;font-size:14px;margin-bottom:18px}
+.mi{font:inherit;font-size:16px;text-align:left;background:none;border:0;color:#f2f3f7cc;padding:12px 16px;border-radius:10px;cursor:pointer}
+.mi.cur{background:#ffffff1f;color:#fff}
+.mi:focus-visible,.mb:focus-visible,.mrow button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mb{font:inherit;font-weight:500;font-size:15px;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;background:#ffffff26;color:#fff;margin:0 8px 8px 0}
+.mb.p{background:#fff;color:#0b0c10}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff0d;border-radius:9px;padding:10px 14px;margin-bottom:6px;font-size:15px}
+.mrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow button{font:inherit;font-size:13px;background:#ffffff1f;color:#fff;border:0;border-radius:7px;padding:6px 12px;cursor:pointer;flex:none}
+.mrow button.on{background:#fff;color:#0b0c10}
+.empty{color:#f2f3f780;font-size:14px;padding:10px 0}
+#mhint{margin-top:14px;font-size:13px;color:#f2f3f799}#mhint b{color:#fff;font-weight:500}
+@media (max-width:700px){#info{width:auto;right:20px}#hints{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
